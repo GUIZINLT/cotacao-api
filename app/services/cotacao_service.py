@@ -4,13 +4,27 @@ URL = "https://api.exchangerate-api.com/v4/latest/USD"
 
 def buscar_cotacao():
 
-    response = requests.get(URL, timeout=20)
+    try:
 
-    response.raise_for_status()
+        response = requests.get(URL, timeout=20)
 
-    dados = response.json()
+        response.raise_for_status()
 
-    return {
-        "moeda": "USD",
-        "valor": dados["rates"]["BRL"]
-    }
+        dados = response.json()
+
+        return {
+            "moeda": "USD",
+            "valor": dados["rates"]["BRL"]
+        }
+
+    except requests.exceptions.Timeout:
+
+        return {
+            "erro": "Timeout na API externa"
+        }
+
+    except requests.exceptions.RequestException:
+
+        return {
+            "erro": "Falha ao consultar cotação"
+        }

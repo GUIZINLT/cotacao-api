@@ -53,3 +53,28 @@ python -m pytest -v
 ```bash
 python -m pytest --cov=app
 ```
+## Cenários Testados
+
+### Cenário 1
+Consulta da API
+
+Resultado esperado:
+200 OK
+
+### Cenário 2
+Persistência no banco
+
+Resultado esperado:
+Registro salvo
+
+### Cenário 3
+Falha da API externa
+
+Resultado esperado:
+Mensagem de erro amigável
+
+### Cenário 4
+Integração completa
+
+Resultado esperado:
+Retorno da cotação e gravação no banco
